@@ -1,0 +1,118 @@
+<html lang="en">
+
+<head>
+    <title>Class Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1 class="mainTitle"><strong>THE CLASS GAME</strong></h1>
+    <div id="students" class="groupStudentsDiv">
+        <div id="student1" class="studentDiv" onclick="changeStudentTab(1)">
+            <img src="images/st1.png">
+            <p class="studentLabel">Student 1</p>
+            <p id="student1nameP">The Chad</p>
+        </div>
+        <div id="student2" class="studentDiv" onclick="changeStudentTab(2)">
+            <img src="images/st2.png">
+            <p class="studentLabel">Student 2</p>
+            <p id="student2nameP">The Nerd</p>
+        </div>
+        <div id="student3" class="studentDiv" onclick="changeStudentTab(3)">
+            <img src="images/st3.png">
+            <p class="studentLabel">Student 3</p>
+            <p id="student3nameP">The Struggler</p>
+        </div>
+        <div id="student4" class="studentDiv" onclick="changeStudentTab(4)">
+            <img src="images/st4.png">
+            <p class="studentLabel">Student 4</p>
+            <p id="student4nameP">The Distracted</p>
+        </div>
+        <div id="student5" class="studentDiv" onclick="changeStudentTab(5)">
+            <img src="images/st5.png">
+            <p class="studentLabel">Student 5</p>
+            <p id="student5nameP">The Idiot</p>
+        </div>
+    </div>
+    <div id="playerDiv">
+        <div style="display: grid; grid-template: 'a b' auto; grid-template-columns: 150px auto; gap: 12px;">
+            <div id="playerPhoto">
+                <img src="images/st5.png" onclick="selectImages()">
+                <div id="selecterDiv"></div>
+            </div>
+            <div style="grid-area: b;">
+                <h1 id="playerTitle" style="text-align: center;" onclick="changePlayerName()"></h1>
+                <form id="titleForm" style="display: none;">
+                    <input type="text">
+                </form>
+                <div id="playerDescription" onclick="changePlayerDesc()"></div>
+                <form id="descForm" style="display: none;">
+                    <textarea id="descInput"></textarea>
+                    <button onclick="submitTextarea()">Save</button>
+                </form>
+            </div>
+        </div>
+        <div style="padding: 8px">
+            <div id="codeDiv" class="codeDiv">
+                <ol id="stratList" class="stratList"></ol>
+                <div id="addRemoveLines">
+                    <img src="images/add.png" onclick="addLine()" class="addRemoveLinesDivImg">
+                    <img src="images/remove.png" onclick="removeLine()" class="addRemoveLinesDivImg"
+                        style="margin-top:3px">
+                </div>
+                <div id="floatingHelp"></div>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center;">
+        <button id="gameButton" onclick="playGame()">Play</button>
+    </div>
+    <div id="gameDiv">
+        <table id="gameTable"></table>
+        <div id="resultsDiv">
+            <p style="font-size: 22px;">Final Score:</p>
+            <ol id="scoreList"></ol>
+        </div>
+    </div>
+
+    <div id="contextDiv">
+        <h1>About the Class Game</h1>
+        <h2>The Context</h2>
+        <p>The Class Game is a simulation. It consists of 5 students in a class. This class is nor friendly nor hostile. A friendly class is a class where everybody is friends with everybody, and everybody answers the teacher's questions. An hostile class is a class where everybody has fear about what the others might say, so they don't answer. This game is a mix. This game is agressive. You win points by demonstrating that you're better than the others, and if you're just like the rest, you lose points.</p>
+        <p>In the game, the teacher is asking an extremely easy question. Every person will answer if they think it is worth answering.</p>
+        <h2>The Rules</h2>
+        <p>There are different cases which determine how many points a person gets.</p>
+        <ul>
+            <li class="stdli"><strong>Nobody answers: </strong>Every person loses 3 points. That's because nobody knew the answers.</li>
+            <li class="stdli"><strong>1 person answers: </strong>That person wins 3 points, because that person was the only person who knew the answer.</li>
+            <li class="stdli"><strong>2 people answer: </strong>They win 1 point each. That's because nobody else knew the answers.</li>
+            <li class="stdli"><strong>3 or more people answer: </strong>Each person loses 1 points. That's because the answer was really easy and not really worth answering.</li>
+        </ul>
+        <h2>The Game</h2>
+        <p>The recommended objective of the game is to make a student that will get a good final place in most of the cases. This is really a challenge because it needs to be actually good. Modifying <i>The Chad</i> to win in its environment is really easy. It just has to use the spaces produced by other players to its advantage. The thing is, that when that same <i>The Chad</i> is put in another classroom with different students it can come perfectly last. That's why designing the perfect student is a hard task.</p>
+        <h2>Modifying Students Behaviour</h2>
+        <p>When opening a students code, text like so will appear:</p>
+        <div class="codeDiv">
+            <ol class="stratList">
+                <li><div style="display: flex;"><div class="functionCode">>=</div> <div class="intCode">int</div> <div class="callCode">true</div> <div class="uncallCode">false</div></div></li>
+                <li><div style="display: flex;"><div class="functionCode">always</div> <div class="callCode">answer</div></div></li>
+            </ol>
+        </div>
+        <p>Let's explain what this means.</p>
+        <ul>
+            <li class="stdli"><strong>>=</strong> The total sum of answers in last question whas greater or equal (in this case) than the integer coming next. All comparison symbols are allowed (>, >=, ==, <=, <)</li>
+            <li class="stdli"><strong>int</strong> Number acompanying the previous statement. It is an integer ranging from 0 to 5.</li>
+            <li class="stdli"><strong>true</strong> If the initial statement was true, this executes. Can be answer or quiet.</li>
+            <li class="stdli"><strong>false</strong> If the initial statement was false, this executes. Can be answer or quiet.</li>
+            <li class="stdli"><strong>always</strong> Always executes the function afterward.</li>
+        </ul>
+        <p>Now the list indexes. The student will execute the clause in list element 1 in turn 1, and the one in 2 in turn 2. In turn 3, the student runs out of lines, so it starts back again from the first element until it has no more lines, then repeats.</p>
+        <p>Touching on an element of the lines will provide options to replace it. That way, code can be made.</p>
+        <h2>Important notice</h2>
+        <p>This game is not intended to promote hostility in classrooms. It is just to be considered a mathematical game.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
